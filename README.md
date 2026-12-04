@@ -1,6 +1,6 @@
 # APEX – Advanced Promotion Evaluation and eXplainable Pricing Optimization Engine
 
-**Status:** Under active development (Milestone 2A: Database Models)
+**Status:** Under active development (Milestone 2B: Promotion Evaluation Engine)
 
 ## Overview
 
@@ -246,7 +246,7 @@ Environment variables:
 
 ## Current Limitations
 
-This is under active development. The following are **implemented** in Milestone 2A:
+This is under active development. The following are **implemented** in Milestone 2B:
 
 - ✅ Database schema with 8 tables
 - ✅ SQLAlchemy ORM models
@@ -254,16 +254,19 @@ This is under active development. The following are **implemented** in Milestone
 - ✅ Versioned promotion rule sets
 - ✅ Integer-based monetary fields
 - ✅ Audit trail infrastructure
-- ✅ Comprehensive test suite (33 tests)
+- ✅ **Promotion rule evaluation engine** (6 types: percentage, fixed, BOGO, bundle, threshold, nth visit)
+- ✅ **Pydantic schemas for all promotion types**
+- ✅ **EvaluationResult interface for uniform results**
+- ✅ **30-day eligibility check interface** (placeholder for DB context)
+- ✅ **Comprehensive test suite** (80 tests: 44 evaluator tests + existing tests)
 
 The following are **not yet implemented**:
 
-- ❌ Promotion rule evaluation engine
-- ❌ Price optimization algorithm
+- ❌ Price optimization algorithm (stacking/selection across multiple rules)
 - ❌ Pricing API endpoints
-- ❌ 30-day redemption enforcement
+- ❌ 30-day redemption enforcement (database integration)
 - ❌ Concurrent redemption protection
-- ❌ Customer visit counting
+- ❌ Full customer visit counting (Nth visit evaluation)
 - ❌ Quote explanation generation
 - ❌ Authentication and authorization
 - ❌ Real-time analytics
@@ -284,5 +287,5 @@ For issues and questions, please open an issue in the repository.
 
 ---
 
-**Last Updated:** Milestone 2A (Database Models and Migrations)  
-**Next Milestone:** Promotion engine implementation
+**Last Updated:** Milestone 2B (Promotion Evaluation Engine)  
+**Next Milestone:** Price optimization and API endpoints
