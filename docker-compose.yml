@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: apex_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-apex_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-apex_password}
+      POSTGRES_DB: ${DB_NAME:-apex_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-apex_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - apex_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apex_backend
+    environment:
+      DEBUG: ${DEBUG:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      HOST: 0.0.0.0
+      PORT: 8000
+      DATABASE_URL: postgresql://${DB_USER:-apex_user}:${DB_PASSWORD:-apex_password}@postgres:5432/${DB_NAME:-apex_db}
+      DB_ECHO: ${DB_ECHO:-false}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - apex_network
+    command: >
+      sh -c "
+        echo 'Waiting for database to be ready...' &&
+        sleep 5 &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000
+      "
+
+volumes:
+  postgres_data:
+
+networks:
+  apex_network:
+    driver: bridge
