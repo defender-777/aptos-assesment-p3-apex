@@ -25,7 +25,15 @@ Database configuration, connection pooling, and ORM setup.
 - `database.py`: SQLAlchemy engine, session factory, and connection health checks.
 
 ### Models (`app/models/`)
-SQLAlchemy ORM definitions for database entities (promotions, carts, quotes, redemptions).
+SQLAlchemy ORM definitions for database entities.
+
+**Implemented (Milestone 2A):**
+- `promotion.py`: PromotionRuleSetVersion and PromotionRule models
+- `cart.py`: Cart and CartItem models
+- `quote.py`: Quote, QuoteLine, and QuoteAudit models
+- `redemption.py`: CustomerRedemption model
+
+All models use SQLAlchemy relationships and include appropriate indexes.
 
 ### Schemas (`app/schemas/`)
 Pydantic models for request/response validation.
@@ -53,17 +61,34 @@ Helper functions (validation, calculation, formatting).
 
 **Future implementation:** This flow currently does not execute; the foundation is in place to support it.
 
-## Database Schema Overview
+## Database Schema
 
-The database will evolve through Alembic migrations. Initial tables (future):
+**Implemented (Milestone 2A):**
 
-- `promotions`: Rule definitions with version tracking.
-- `carts`: Customer shopping carts.
-- `quotes`: Pricing results and explanations.
-- `quote_audits`: Per-promotion decision logs.
-- `customer_redemptions`: Redemption history and limits.
+| Table | Purpose |
+|-------|---------|
+| `promotion_rule_set_versions` | Versioned promotion configurations (draft, published, retired) |
+| `promotion_rules` | Individual promotion rules with type, priority, exclusivity, JSON config |
+| `carts` | Customer shopping carts |
+| `cart_items` | Line items in carts (quantity, unit price in integer minor units) |
+| `quotes` | Pricing results with subtotal, discount, final total |
+| `quote_lines` | Line-item breakdowns with allocated discounts |
+| `quote_audits` | Audit trail for each promotion rule evaluation |
+| `customer_redemptions` | Redemption tracking for customers and promotions |
 
-**Current state:** Schema is not yet defined. Alembic initialization and migration framework are configured.
+**Key design features:**
+- All monetary values in integer minor units (e.g., cents for USD) – no floating-point
+- Versioned rule sets enable historical quote replay
+- JSON configuration for flexible promotion rule parameters
+- Audit trail for transparency and debugging
+- Foreign keys and indexes for query performance
+- Reversible migrations for schema evolution
+
+**Alembic configuration:**
+- Migrations stored in `alembic/versions/`
+- Migration: `001_initial_schema.py` creates all tables with relationships
+- Apply with: `alembic upgrade head`
+- Rollback with: `alembic downgrade -1`
 
 ## Deployment
 

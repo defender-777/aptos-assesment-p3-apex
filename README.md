@@ -1,6 +1,6 @@
 # APEX – Advanced Promotion Evaluation and eXplainable Pricing Optimization Engine
 
-**Status:** Under active development (Milestone 1: Foundation)
+**Status:** Under active development (Milestone 2A: Database Models)
 
 ## Overview
 
@@ -146,6 +146,30 @@ pytest tests/ -v
 docker compose exec backend pytest tests/ -v
 ```
 
+## Database Migrations
+
+APEX uses Alembic for schema management:
+
+### Apply migrations
+
+```bash
+cd backend
+alembic upgrade head
+```
+
+### Create new migration
+
+```bash
+alembic revision --autogenerate -m "Description of changes"
+```
+
+### Rollback migrations
+
+```bash
+alembic downgrade -1  # Rollback one migration
+alembic downgrade base  # Rollback all migrations
+```
+
 ## Project Structure
 
 ```
@@ -200,7 +224,7 @@ docker compose exec backend pytest tests/ -v
 docker compose exec postgres psql -U apex_user -d apex_db
 ```
 
-### Database migrations (future)
+### Database migrations
 
 ```bash
 docker compose exec backend alembic upgrade head
@@ -222,14 +246,27 @@ Environment variables:
 
 ## Current Limitations
 
-This is an initial foundation. The following are **not yet implemented**:
+This is under active development. The following are **implemented** in Milestone 2A:
 
-- Promotion rule evaluation engine.
-- Price optimization algorithm.
-- Customer state and redemption tracking.
-- Multi-tenancy or organization scoping.
-- Authentication and authorization.
-- Real-time analytics.
+- ✅ Database schema with 8 tables
+- ✅ SQLAlchemy ORM models
+- ✅ Alembic migrations
+- ✅ Versioned promotion rule sets
+- ✅ Integer-based monetary fields
+- ✅ Audit trail infrastructure
+- ✅ Comprehensive test suite (33 tests)
+
+The following are **not yet implemented**:
+
+- ❌ Promotion rule evaluation engine
+- ❌ Price optimization algorithm
+- ❌ Pricing API endpoints
+- ❌ 30-day redemption enforcement
+- ❌ Concurrent redemption protection
+- ❌ Customer visit counting
+- ❌ Quote explanation generation
+- ❌ Authentication and authorization
+- ❌ Real-time analytics
 
 See [Design Document](docs/design.md) for planned features and scope.
 
@@ -247,5 +284,5 @@ For issues and questions, please open an issue in the repository.
 
 ---
 
-**Last Updated:** Milestone 1 (Foundation)  
+**Last Updated:** Milestone 2A (Database Models and Migrations)  
 **Next Milestone:** Promotion engine implementation
