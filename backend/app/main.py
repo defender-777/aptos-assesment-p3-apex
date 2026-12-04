@@ -14,8 +14,8 @@ from app.api import health, root
 logging.basicConfig(level=settings.LOG_LEVEL)
 logger = logging.getLogger(__name__)
 
-# Initialize database tables
-Base.metadata.create_all(bind=engine)
+# Note: Database tables are managed by Alembic migrations, not created directly here.
+# To initialize the database: alembic upgrade head
 
 # Create FastAPI app
 app = FastAPI(

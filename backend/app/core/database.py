@@ -49,3 +49,4 @@ def test_database_connection():
     except Exception as e:
         logger.error(f"Database connection failed: {e}")
         return False
+
